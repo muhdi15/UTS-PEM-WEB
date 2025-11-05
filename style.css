@@ -1,0 +1,132 @@
+/* DARK MODE NEON */
+:root {
+  --neon: #00ffea;
+  --bg: #0a0a0a;
+}
+
+body { background: var(--bg); font-family: 'Roboto', sans-serif; }
+
+/* HERO */
+.hero {
+  height: 100vh;
+  background: url('img/portal.jpg') center/cover;
+}
+.overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.75);
+}
+
+/* NEON TEXT */
+.neon {
+  color: var(--neon) !important;
+  text-shadow: 0 0 10px var(--neon), 0 0 20px var(--neon);
+}
+
+/* CARD & FORM */
+.border-neon { border: 2px solid var(--neon) !important; }
+.btn-neon {
+  background: transparent;
+  border: 2px solid var(--neon);
+  color: var(--neon);
+  padding: 12px 40px;
+  transition: 0.4s;
+}
+.btn-neon:hover {
+  background: var(--neon);
+  color: black;
+  box-shadow: 0 0 30px var(--neon);
+}
+
+/* HOVER ZOOM */
+.hover-zoom { transition: 0.5s; }
+.hover-zoom:hover { transform: scale(1.08); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .display-1 { font-size: 3rem; }
+  .hero { height: 70vh; }
+}
+
+/* Animasi masuk komentar */
+.animate__fadeIn {
+  animation: fadeIn 0.6s;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ==== HERO TEXT KEREN ==== */
+.hero-stats {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 8px;
+}
+.stat {
+  display: inline-block;
+  padding: 8px 16px;
+  background: rgba(0,255,234,0.15);
+  border: 2px solid var(--neon);
+  border-radius: 50px;
+  margin: 0 8px;
+}
+
+/* Angka berdenyut */
+.neon-pulse {
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 10px var(--neon); }
+  50%      { box-shadow: 0 0 30px var(--neon), 0 0 50px var(--neon); }
+}
+
+/* ==== HERO TEXT MOBILE-FRIENDLY ==== */
+.hero-stats {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(1.2rem, 4vw, 2rem);
+  letter-spacing: 6px;
+  text-align: center;
+}
+.stat {
+  display: inline-block;
+  padding: 6px 14px;
+  background: rgba(0,255,234,0.15);
+  border: 2px solid var(--neon);
+  border-radius: 30px;
+  margin: 0 6px;
+  animation: pulse 3s infinite;
+}
+
+/* Nama neon HALUS (no glitch) */
+.glow-name {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(2.5rem, 10vw, 5rem);
+  font-weight: 900;
+  color: var(--neon);
+  text-shadow: 
+    0 0 10px var(--neon),
+    0 0 20px var(--neon),
+    0 0 40px var(--neon),
+    0 0 80px var(--neon);
+  animation: flicker 4s infinite alternate;
+}
+.nim {
+  display: block;
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  letter-spacing: 4px;
+  opacity: 0.9;
+  margin-top: 8px;
+}
+
+/* Animasi super ringan */
+@keyframes pulse   { 50% { box-shadow: 0 0 25px var(--neon); } }
+@keyframes flicker { 
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.95; }
+}
+
+/* Pastikan tidak meluber di HP */
+.hero-name { 
+  line-height: 1.1; 
+  word-break: keep-all;
+}
